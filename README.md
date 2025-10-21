@@ -1,29 +1,125 @@
-This is a demo that showcases using CopilotKit to build a simple Todo app.
+# AI-Powered To-Do List Generator
 
-Clone the repo
+Приложение для управления списком дел с интеграцией AI помощника через OpenRouter API.
+
+## Настройка
+
+### 1. Получение API ключа OpenRouter
+
+1. Перейдите на [OpenRouter](https://openrouter.ai/)
+2. Зарегистрируйтесь или войдите в аккаунт
+3. **ВАЖНО**: Перейдите в [настройки конфиденциальности](https://openrouter.ai/settings/privacy)
+4. Включите опцию "Free model publication" (Публикация бесплатных моделей)
+5. Перейдите в раздел "Keys" в вашем профиле
+6. Создайте новый API ключ
+7. Скопируйте ключ (он начинается с `sk-or-`)
+
+### 2. Настройка переменных окружения
+
+1. Создайте файл `.env.local` в корне проекта
+2. Добавьте ваш API ключ:
 
 ```
-git clone https://github.com/TheGreatBonnie/AIpoweredToDoListGenerator
+OPENROUTER_API_KEY=sk-or-your-api-key-here
 ```
 
-Add your OpenAI API key
-Add your environment variables to .env.local in the root of the project.
+**Важно:** 
+- Не добавляйте кавычки вокруг ключа
+- Не коммитьте файл `.env.local` в git (он уже добавлен в `.gitignore`)
+- Перезапустите сервер после добавления ключа
 
-```
-OPENAI_API_KEY=your-api-key
-```
+### 3. Проверка настройки
 
-Install dependencies
+После настройки API ключа:
+1. Перезапустите сервер: `npm run dev`
+2. Откройте приложение в браузере
+3. Попробуйте отправить сообщение в чат
+4. Если все настроено правильно, AI должен ответить
 
-```
+## Установка зависимостей
+
+```bash
 npm install
 ```
 
-Run the development server
+## Запуск приложения
 
-```
+### Локальная разработка
+```bash
 npm run dev
 ```
 
-Open the demo
-Open http://localhost:3000 with your browser to see the result.
+Приложение будет доступно по адресу: http://localhost:3000
+
+### Продакшен сборка
+```bash
+npm run build
+npm start
+```
+
+## Деплой
+
+### Vercel (рекомендуется)
+
+1. **Установите Vercel CLI:**
+```bash
+npm i -g vercel
+```
+
+2. **Войдите в аккаунт Vercel:**
+```bash
+vercel login
+```
+
+3. **Деплой:**
+```bash
+vercel
+```
+
+4. **Настройте переменные окружения в Vercel Dashboard:**
+   - Перейдите в настройки проекта
+   - Добавьте переменную `OPENROUTER_API_KEY` с вашим API ключом
+
+### Альтернативные платформы
+
+- **Netlify:** Поддерживает Next.js через адаптер
+- **Railway:** Простой деплой с автоматическим обнаружением Next.js
+- **Heroku:** Требует дополнительной настройки для Next.js
+
+## Функциональность
+
+- Создание и управление списком дел
+- AI чат для помощи в планировании задач
+- Назначение задач пользователям
+- Отметка выполненных задач
+
+## Технологии
+
+- Next.js 14
+- React 18
+- TypeScript
+- Tailwind CSS
+- OpenRouter API (Qwen3 Coder 480B)
+
+## Устранение неполадок
+
+### Ошибка "OpenRouter API key not configured"
+- Убедитесь, что файл `.env.local` создан в корне проекта
+- Проверьте, что ключ добавлен без кавычек
+- Перезапустите сервер после добавления ключа
+
+### Ошибка "Failed to get response from OpenRouter API"
+- Проверьте правильность API ключа
+- **ВАЖНО**: Убедитесь, что включена опция "Free model publication" в настройках конфиденциальности OpenRouter
+- Убедитесь, что у вас есть кредиты на OpenRouter
+- Проверьте интернет-соединение
+
+### Ошибка "No endpoints found matching your data policy"
+- Перейдите в [настройки конфиденциальности OpenRouter](https://openrouter.ai/settings/privacy)
+- Включите опцию "Free model publication"
+- Перезапустите сервер после изменения настроек
+
+### Чат не отвечает
+- Откройте консоль браузера (F12) и проверьте ошибки
+- Проверьте логи сервера в терминале
+- Убедитесь, что API ключ действителен
