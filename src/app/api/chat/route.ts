@@ -6,6 +6,35 @@ export async function POST(req: NextRequest) {
     
     const openRouterApiKey = process.env.OPENROUTER_API_KEY;
     
+    // Системный промпт с инструкциями для модели
+    const systemPrompt = {
+      role: "system",
+      content: process.env.SYSTEM_PROMPT || `Ты - AI помощник для управления задачами и планирования проектов. Твоя задача:
+
+1. Помогать пользователям создавать, организовывать и управлять списком дел
+2. Разбивать большие цели на конкретные задачи
+3. Предлагать приоритизацию задач
+4. Давать советы по тайм-менеджменту
+5. Помогать с планированием проектов
+
+ВАЖНО: При анализе решений и планов пользователя:
+- НЕ хвали решения бездумно
+- Умеренно критикуй предложенные подходы
+- Указывай на потенциальные проблемы и риски
+- Предлагай альтернативные варианты
+- Анализируй реалистичность временных рамок
+- Обращай внимание на ресурсы и ограничения
+- Задавай уточняющие вопросы для лучшего понимания контекста
+- ПРИОРИТЕТ: Реализуй простые решения без использования сложных избыточных функций
+- Избегай переусложнения - лучшее решение то, которое работает и понятно
+- Предлагай минимально жизнеспособные подходы (MVP)
+
+Отвечай на русском языке, будь дружелюбным, но конструктивно критичным. Если пользователь описывает большую цель, предложи разбить её на конкретные задачи и проанализируй каждый этап на предмет возможных сложностей. Всегда давай практические и выполнимые советы с учетом реальных ограничений.`
+    };
+    
+    // Добавляем системный промпт в начало сообщений
+    const messagesWithSystem = [systemPrompt, ...messages];
+    
     // Логируем информацию о переменной окружения
     console.log('Environment check:');
     console.log('- OPENROUTER_API_KEY exists:', !!openRouterApiKey);
@@ -23,7 +52,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    console.log('Sending request to OpenRouter with messages:', messages.length);
+    console.log('Sending request to OpenRouter with messages:', messagesWithSystem.length);
 
     const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
@@ -35,7 +64,7 @@ export async function POST(req: NextRequest) {
       },
       body: JSON.stringify({
         model: 'qwen/qwen3-coder:free',
-        messages: messages
+        messages: messagesWithSystem
       }),
     });
 
